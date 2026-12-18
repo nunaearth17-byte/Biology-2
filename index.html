@@ -27,7 +27,7 @@
     }
     * { box-sizing: border-box; font-family: "Sarabun", "Kanit", system-ui, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .app { max-width: 840px; margin: 0 auto; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+    .app { max-width: 860px; margin: 0 auto; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
     header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 14px; }
     h1 { font-size: 1.35rem; margin: 0; color: var(--primary-dark); }
     .sub { color: var(--muted); font-size: .92rem; margin-top: 2px; }
@@ -35,7 +35,6 @@
     .tab-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Progress bar */
     .progress-wrap { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
     .progress-top { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
     .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -48,6 +47,11 @@
     .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; text-align: center; }
     .stat .k { font-size: .8rem; color: var(--muted); }
     .stat .v { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
+    .mode-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mode-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: .9rem; }
+    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
     .q-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; background: #fff; }
     .badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 10px; }
@@ -76,6 +80,11 @@
     .btn-success { background: #16a34a; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
 
+    .done-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #f8fafc; }
+    .done-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tag-ok { background: var(--ok-bg); color: var(--ok-tx); padding: 3px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .tag-bad { background: var(--bad-bg); color: var(--bad-tx); padding: 3px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+
     textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .96rem; line-height: 1.5; }
     .essay-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fff; }
     .essay-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
@@ -90,10 +99,11 @@
   <header>
     <div>
       <h1>แบบทดสอบชีววิทยาเพิ่มเติม ม.5</h1>
-      <div class="sub">ตอนที่ 1: ปรนัย 40 ข้อ (40 คะแนน) • ตอนที่ 2: อัตนัย 10 ข้อ (20 คะแนน, ข้อละ 2)</div>
+      <div class="sub">ส่วนที่ 1: ปรนัย 40 ข้อ (40 คะแนน) • ส่วนที่ 2: อัตนัย 10 ข้อ (20 คะแนน, ข้อละ 2)</div>
     </div>
     <div class="tabs">
-      <button class="tab-btn active" id="tab-mcq" onclick="switchTab('mcq')">ส่วนที่ 1 (ปรนัย)</button>
+      <button class="tab-btn active" id="tab-mcq" onclick="switchTab('mcq')">ส่วนที่ 1 (ทำข้อสอบ)</button>
+      <button class="tab-btn" id="tab-done" onclick="switchTab('done')">โจทย์ที่ทำไปแล้ว (<span id="done-count-tab">0</span>)</button>
       <button class="tab-btn" id="tab-essay" onclick="switchTab('essay')">ส่วนที่ 2 (อัตนัย)</button>
       <button class="tab-btn" id="tab-summary" onclick="switchTab('summary')">สรุปคะแนน</button>
     </div>
@@ -120,23 +130,42 @@
     <div class="stat"><div class="k">คะแนนรวม</div><div class="v" id="stat-total">0 / 60</div></div>
   </div>
 
-  <!-- ส่วนที่ 1 -->
+  <!-- ส่วนที่ 1: คิวข้อที่ยังไม่ทำ -->
   <section id="sec-mcq">
-    <div class="q-card">
-      <div class="badge" id="mcq-badge">หมวดที่ 1 • ข้อที่ 1 / 40</div>
+    <div class="mode-bar">
+      <div class="mode-group">
+        <span style="font-weight:700; font-size:.9rem;">โหมดข้อสอบ:</span>
+        <button class="mode-btn" id="btn-mode-order" onclick="setOrderMode('order')">เรียงตามเนื้อหา (1–40)</button>
+        <button class="mode-btn" id="btn-mode-random" onclick="setOrderMode('random')">สุ่มข้อ</button>
+      </div>
+      <span id="remain-label" style="font-size:.9rem; color:var(--muted); font-weight:700;">เหลือในคิว: 40 ข้อ</span>
+    </div>
+
+    <div class="q-card" id="mcq-active-card">
+      <div class="badge" id="mcq-badge">หมวดที่ 1</div>
       <div class="q-title" id="mcq-question"></div>
       <div class="diagram-box hidden" id="mcq-diagram"></div>
       <div class="opts" id="mcq-options"></div>
       <div class="feedback" id="mcq-feedback"></div>
       <div class="nav-row">
-        <button class="btn btn-secondary" onclick="prevMcq()">← ข้อก่อนหน้า</button>
-        <button class="btn btn-primary" id="next-mcq-btn" onclick="nextMcq()">ข้อถัดไป →</button>
+        <button class="btn btn-primary" id="commit-next-btn" onclick="finishCurrentMcqAndMove()" disabled>
+          ยืนยันดูเฉลยและตัดออกจากคิว →
+        </button>
       </div>
     </div>
-    <div class="nav-row">
-      <button class="btn btn-secondary" onclick="reshuffleAll()">🔀 สลับข้อและตัวเลือกใหม่ทั้งหมด</button>
-      <button class="btn btn-success" onclick="switchTab('essay')">เสร็จส่วนที่ 1 → ไปส่วนที่ 2 (อัตนัย)</button>
+
+    <div class="summary-card hidden" id="mcq-finished-card">
+      <div class="badge">ครบส่วนที่ 1 แล้ว</div>
+      <h2 style="margin:8px 0;">ทำข้อปรนัยครบทั้ง 40 ข้อแล้ว</h2>
+      <p style="color:var(--muted);">ข้อที่ทำแล้วทั้งหมดถูกย้ายไปอยู่ที่แท็บ "โจทย์ที่ทำไปแล้ว" พร้อมเฉลยค้างไว้</p>
+      <button class="btn btn-success" onclick="switchTab('essay')">ไปทำส่วนที่ 2 (อัตนัย) →</button>
     </div>
+  </section>
+
+  <!-- แท็บโจทย์ที่ทำไปแล้ว (เฉพาะข้อที่ทำแล้ว) -->
+  <section id="sec-done" class="hidden">
+    <div class="sub" style="margin-bottom:12px;">แสดงเฉพาะข้อที่ทำเสร็จแล้วในส่วนที่ 1 พร้อมเฉลยค้างไว้ (ข้อที่ยังไม่ทำจะไม่แสดงที่นี่)</div>
+    <div id="done-list"></div>
   </section>
 
   <!-- ส่วนที่ 2 -->
@@ -159,7 +188,8 @@
       <div id="sum-detail" style="color:var(--muted); margin-bottom:14px;"></div>
       <div id="sum-comment" style="font-weight:700; margin-bottom:18px;"></div>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-success" onclick="reshuffleAll()">เริ่มทำใหม่ (สุ่มข้อ+ตัวเลือกใหม่)</button>
+        <button class="btn btn-success" onclick="resetQuiz('order')">เริ่มใหม่ (เรียงตามเนื้อหา)</button>
+        <button class="btn btn-primary" onclick="resetQuiz('random')">เริ่มใหม่ (สุ่มข้อ+ตัวเลือก)</button>
         <button class="btn btn-danger" onclick="clearProgress()">ล้างคำตอบที่บันทึกไว้</button>
       </div>
     </div>
@@ -167,7 +197,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "bio_m5_extra_60_v1";
+const STORAGE_KEY = "bio_m5_extra_60_v2";
 
 const SVG_EMBRYO_SAC = `
   <svg width="460" height="230" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
@@ -244,7 +274,6 @@ const MCQ_BANK = [
   { id: 40, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "เนื้อเยื่อพืชในข้อใดที่ \"ไม่มีชีวิต\" ทั้งหมดเมื่อเจริญเติบโตเต็มที่", opts: ["Collenchyma, Parenchyma", "Phloem, Epidermis", "Sclerenchyma, Vessel member", "Companion cell, Tracheid"], ans: "Sclerenchyma, Vessel member", exp: "ทั้งคู่เป็นเซลล์ตายเมื่อเจริญเต็มที่" }
 ];
 
-// กติกาตรวจอัตโนมัติข้อละ 2 คะแนน (ตรวจจากคำสำคัญ 2 กลุ่ม กลุ่มละ 1 คะแนน)
 const ESSAY_BANK = [
   { id: 1, part: "ส่วนที่ 1: รูปแบบการถ่ายละอองเรณู", q: "1. หากเกิดการถ่ายละอองเรณูแบบ A (Self-pollination ภายในดอกเดียวกัน) ต่อเนื่องกันเป็นเวลานานหลายรุ่น จะส่งผลดีและผลเสียต่อพืชอย่างไรในด้านความหลากหลายทางพันธุกรรม?", key: "ผลดี: รักษาลักษณะเด่น/พันธุ์เดิมไว้ได้และโอกาสปฏิสนธิสูง | ผลเสีย: ความหลากหลายทางพันธุกรรมต่ำ อ่อนแอต่อโรคและปรับตัวได้ยาก", g1: ["รักษา", "พันธุ์", "เด่น", "ปฏิสนธิ"], g2: ["หลากหลาย", "ต่ำ", "โรค", "ปรับตัว"] },
   { id: 2, part: "ส่วนที่ 1: รูปแบบการถ่ายละอองเรณู", q: "2. ในสถานการณ์ที่สภาพแวดล้อมเกิดการเปลี่ยนแปลงอย่างรุนแรงหรือมีโรคระบาด การถ่ายละอองเรณูแบบใด (A, B หรือ C) จะช่วยให้พืชมีโอกาสรอดชีวิตและปรับตัวได้ดีที่สุด เพราะเหตุใด?", key: "แบบ C (ข้ามต้น) เพราะเกิดการแลกเปลี่ยนสารพันธุกรรมระหว่างต่างต้น ทำให้มีความหลากหลายสูงและต้านทานโรค/ปรับตัวได้ดีกว่า", g1: ["c", "ข้ามต้น"], g2: ["หลากหลาย", "ต้านทาน", "โรค", "ปรับตัว", "พันธุกรรม"] },
@@ -267,17 +296,24 @@ function shuffle(arr) {
   return a;
 }
 
-function defaultState() {
+function buildMcqQueue(mode) {
+  const ids = MCQ_BANK.map(q => q.id);
+  const orderedIds = mode === "random" ? shuffle(ids) : ids;
+  return orderedIds.map(id => {
+    const q = MCQ_BANK.find(x => x.id === id);
+    return { id, opts: mode === "random" ? shuffle(q.opts) : [...q.opts], tempChosen: null };
+  });
+}
+
+function defaultState(mode = "order") {
   return {
-    mcqOrder: shuffle(MCQ_BANK.map(q => q.id)).map(id => {
-      const q = MCQ_BANK.find(item => item.id === id);
-      return { id, opts: shuffle(q.opts), chosen: null };
-    }),
-    mcqIndex: 0,
+    orderMode: mode,
+    queue: buildMcqQueue(mode),
+    completed: [], // { id, chosen, isCorrect, opts }
     essayAnswers: {},
     essayRevealed: {},
-    essayAutoScores: {}, // id -> 0 | 1 | 2
-    essayChecked: {}     // id -> bool
+    essayAutoScores: {},
+    essayChecked: {}
   };
 }
 
@@ -286,12 +322,12 @@ let state = loadState();
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState();
+    if (!raw) return defaultState("order");
     const parsed = JSON.parse(raw);
-    if (!parsed.mcqOrder || parsed.mcqOrder.length !== 40) return defaultState();
+    if (!Array.isArray(parsed.queue) || !Array.isArray(parsed.completed)) return defaultState("order");
     return parsed;
   } catch {
-    return defaultState();
+    return defaultState("order");
   }
 }
 
@@ -299,8 +335,21 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function reshuffleAll() {
-  state = defaultState();
+function setOrderMode(mode) {
+  state.orderMode = mode;
+  const doneIds = new Set(state.completed.map(x => x.id));
+  const remainingIds = MCQ_BANK.map(x => x.id).filter(id => !doneIds.has(id));
+  const nextIds = mode === "random" ? shuffle(remainingIds) : remainingIds;
+  state.queue = nextIds.map(id => {
+    const q = MCQ_BANK.find(x => x.id === id);
+    return { id, opts: mode === "random" ? shuffle(q.opts) : [...q.opts], tempChosen: null };
+  });
+  saveState();
+  renderAll();
+}
+
+function resetQuiz(mode) {
+  state = defaultState(mode);
   saveState();
   renderAll();
   switchTab("mcq");
@@ -308,19 +357,145 @@ function reshuffleAll() {
 
 function clearProgress() {
   localStorage.removeItem(STORAGE_KEY);
-  state = defaultState();
+  state = defaultState("order");
   renderAll();
 }
 
 function switchTab(tab) {
-  ["mcq", "essay", "summary"].forEach(t => {
+  ["mcq", "done", "essay", "summary"].forEach(t => {
     document.getElementById("sec-" + t).classList.toggle("hidden", t !== tab);
     document.getElementById("tab-" + t).classList.toggle("active", t === tab);
   });
   document.getElementById("prog-step-label").textContent =
     tab === "mcq" ? "กำลังทำ: ส่วนที่ 1 (ปรนัย)" :
+    tab === "done" ? "ทบทวน: โจทย์ที่ทำไปแล้ว" :
     tab === "essay" ? "กำลังทำ: ส่วนที่ 2 (อัตนัย)" : "สรุปผลคะแนน";
+  if (tab === "done") renderDoneList();
   if (tab === "summary") renderSummary();
+}
+
+function renderProgress() {
+  const mcqDone = state.completed.length;
+  const essayDone = ESSAY_BANK.filter(x => !!state.essayChecked[x.id]).length;
+  document.getElementById("bar-part1").style.width = `${(mcqDone / 40) * 100}%`;
+  document.getElementById("bar-part2").style.width = `${(essayDone / 10) * 100}%`;
+  document.getElementById("lbl-part1").textContent = `ส่วนที่ 1: ทำแล้ว ${mcqDone} / 40 ข้อ`;
+  document.getElementById("lbl-part2").textContent = `ส่วนที่ 2: ตรวจแล้ว ${essayDone} / 10 ข้อ`;
+  document.getElementById("prog-text").textContent = `ความคืบหน้ารวม: ${Math.round(((mcqDone + essayDone) / 50) * 100)}%`;
+  document.getElementById("done-count-tab").textContent = String(mcqDone);
+}
+
+function renderStats() {
+  const mcqScore = state.completed.reduce((sum, x) => sum + (x.isCorrect ? 1 : 0), 0);
+  const essayScore = ESSAY_BANK.reduce((sum, x) => sum + (state.essayAutoScores[x.id] || 0), 0);
+  document.getElementById("stat-mcq").textContent = `${mcqScore} / 40`;
+  document.getElementById("stat-essay").textContent = `${essayScore} / 20`;
+  document.getElementById("stat-total").textContent = `${mcqScore + essayScore} / 60`;
+}
+
+function renderMcq() {
+  document.getElementById("btn-mode-order").classList.toggle("active", state.orderMode === "order");
+  document.getElementById("btn-mode-random").classList.toggle("active", state.orderMode === "random");
+  document.getElementById("remain-label").textContent = `เหลือในคิว: ${state.queue.length} ข้อ`;
+
+  const activeCard = document.getElementById("mcq-active-card");
+  const finishedCard = document.getElementById("mcq-finished-card");
+  if (state.queue.length === 0) {
+    activeCard.classList.add("hidden");
+    finishedCard.classList.remove("hidden");
+    return;
+  }
+  activeCard.classList.remove("hidden");
+  finishedCard.classList.add("hidden");
+
+  const item = state.queue[0];
+  const q = MCQ_BANK.find(x => x.id === item.id);
+  document.getElementById("mcq-badge").textContent = `${q.cat} • ข้อต้นฉบับ #${q.id}`;
+  document.getElementById("mcq-question").textContent = `${q.q}`;
+
+  const diag = document.getElementById("mcq-diagram");
+  if (q.diagram) {
+    diag.innerHTML = q.diagram;
+    diag.classList.remove("hidden");
+  } else {
+    diag.innerHTML = "";
+    diag.classList.add("hidden");
+  }
+
+  const optsEl = document.getElementById("mcq-options");
+  optsEl.innerHTML = "";
+  const letters = ["ก.", "ข.", "ค.", "ง."];
+  const picked = item.tempChosen !== null;
+
+  item.opts.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = `${letters[idx]} ${opt}`;
+    btn.disabled = picked;
+    if (picked) {
+      if (opt === q.ans) btn.classList.add("correct");
+      if (opt === item.tempChosen && opt !== q.ans) btn.classList.add("wrong");
+    }
+    btn.onclick = () => {
+      item.tempChosen = opt;
+      saveState();
+      renderMcq();
+    };
+    optsEl.appendChild(btn);
+  });
+
+  const fb = document.getElementById("mcq-feedback");
+  const nextBtn = document.getElementById("commit-next-btn");
+  if (picked) {
+    const ok = item.tempChosen === q.ans;
+    fb.className = `feedback ${ok ? "ok" : "bad"}`;
+    fb.innerHTML = `<b>${ok ? "ถูกต้อง (+1 คะแนน)" : "ยังไม่ถูก (0 คะแนน)"}</b> เฉลย: ${q.ans}<br>${q.exp}`;
+    nextBtn.disabled = false;
+  } else {
+    fb.className = "feedback";
+    fb.innerHTML = "";
+    nextBtn.disabled = true;
+  }
+}
+
+function finishCurrentMcqAndMove() {
+  if (state.queue.length === 0) return;
+  const item = state.queue[0];
+  if (item.tempChosen === null) return;
+  const q = MCQ_BANK.find(x => x.id === item.id);
+  state.completed.push({
+    id: item.id,
+    chosen: item.tempChosen,
+    isCorrect: item.tempChosen === q.ans,
+    opts: item.opts
+  });
+  state.queue.shift();
+  saveState();
+  renderAll();
+}
+
+function renderDoneList() {
+  const wrap = document.getElementById("done-list");
+  if (state.completed.length === 0) {
+    wrap.innerHTML = `<div class="summary-card">ยังไม่มีข้อที่ทำเสร็จในส่วนที่ 1</div>`;
+    return;
+  }
+  wrap.innerHTML = state.completed.map((rec, i) => {
+    const q = MCQ_BANK.find(x => x.id === rec.id);
+    return `
+      <div class="done-card">
+        <div class="done-meta">
+          <span class="badge" style="margin:0;">ลำดับที่ทำ #${i + 1} • ข้อต้นฉบับ #${q.id}</span>
+          <span class="${rec.isCorrect ? "tag-ok" : "tag-bad"}">${rec.isCorrect ? "ถูก (+1)" : "ผิด (0)"}</span>
+        </div>
+        <div class="q-title" style="margin-bottom:6px;">${escapeHtml(q.q)}</div>
+        <div style="font-size:.93rem;">คำตอบที่เลือก: <b>${escapeHtml(rec.chosen)}</b></div>
+        <div class="feedback ok" style="display:block; margin-top:8px;">
+          <b>เฉลย:</b> ${escapeHtml(q.ans)}<br>${escapeHtml(q.exp)}
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 function autoGradeEssayItem(item) {
@@ -351,98 +526,6 @@ function gradeAllEssaysAndSummary() {
   renderStats();
   renderProgress();
   switchTab("summary");
-}
-
-function renderProgress() {
-  const mcqDone = state.mcqOrder.filter(x => x.chosen !== null).length;
-  const essayDone = ESSAY_BANK.filter(x => !!state.essayChecked[x.id]).length;
-  const p1 = (mcqDone / 40) * 100;
-  const p2 = (essayDone / 10) * 100;
-  const totalPct = Math.round(((mcqDone + essayDone) / 50) * 100);
-
-  document.getElementById("bar-part1").style.width = `${p1}%`;
-  document.getElementById("bar-part2").style.width = `${p2}%`;
-  document.getElementById("lbl-part1").textContent = `ส่วนที่ 1: ทำแล้ว ${mcqDone} / 40 ข้อ`;
-  document.getElementById("lbl-part2").textContent = `ส่วนที่ 2: ตรวจแล้ว ${essayDone} / 10 ข้อ`;
-  document.getElementById("prog-text").textContent = `ความคืบหน้ารวม: ${totalPct}%`;
-}
-
-function renderStats() {
-  const mcqScore = state.mcqOrder.reduce((sum, item) => {
-    const q = MCQ_BANK.find(x => x.id === item.id);
-    return sum + (item.chosen === q.ans ? 1 : 0);
-  }, 0);
-  const essayScore = ESSAY_BANK.reduce((sum, item) => sum + (state.essayAutoScores[item.id] || 0), 0);
-  document.getElementById("stat-mcq").textContent = `${mcqScore} / 40`;
-  document.getElementById("stat-essay").textContent = `${essayScore} / 20`;
-  document.getElementById("stat-total").textContent = `${mcqScore + essayScore} / 60`;
-}
-
-function renderMcq() {
-  const item = state.mcqOrder[state.mcqIndex];
-  const q = MCQ_BANK.find(x => x.id === item.id);
-  document.getElementById("mcq-badge").textContent = `${q.cat} • ข้อที่ ${state.mcqIndex + 1} / 40`;
-  document.getElementById("mcq-question").textContent = `${state.mcqIndex + 1}. ${q.q}`;
-
-  const diag = document.getElementById("mcq-diagram");
-  if (q.diagram) {
-    diag.innerHTML = q.diagram;
-    diag.classList.remove("hidden");
-  } else {
-    diag.innerHTML = "";
-    diag.classList.add("hidden");
-  }
-
-  const optsEl = document.getElementById("mcq-options");
-  optsEl.innerHTML = "";
-  const letters = ["ก.", "ข.", "ค.", "ง."];
-  const answered = item.chosen !== null;
-
-  item.opts.forEach((opt, idx) => {
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.textContent = `${letters[idx]} ${opt}`;
-    btn.disabled = answered;
-    if (answered) {
-      if (opt === q.ans) btn.classList.add("correct");
-      if (opt === item.chosen && opt !== q.ans) btn.classList.add("wrong");
-    }
-    btn.onclick = () => {
-      item.chosen = opt;
-      saveState();
-      renderMcq();
-      renderStats();
-      renderProgress();
-    };
-    optsEl.appendChild(btn);
-  });
-
-  const fb = document.getElementById("mcq-feedback");
-  if (answered) {
-    const ok = item.chosen === q.ans;
-    fb.className = `feedback ${ok ? "ok" : "bad"}`;
-    fb.innerHTML = `<b>${ok ? "ถูกต้อง (+1 คะแนน)" : "ยังไม่ถูก (0 คะแนน)"}</b> เฉลย: ${q.ans}<br>${q.exp}`;
-  } else {
-    fb.className = "feedback";
-    fb.innerHTML = "";
-  }
-}
-
-function prevMcq() {
-  if (state.mcqIndex > 0) {
-    state.mcqIndex--;
-    saveState();
-    renderMcq();
-  }
-}
-function nextMcq() {
-  if (state.mcqIndex < state.mcqOrder.length - 1) {
-    state.mcqIndex++;
-    saveState();
-    renderMcq();
-  } else {
-    switchTab("essay");
-  }
 }
 
 function renderEssay() {
@@ -485,11 +568,8 @@ function toggleReveal(id) {
 }
 
 function renderSummary() {
-  const mcqScore = state.mcqOrder.reduce((sum, item) => {
-    const q = MCQ_BANK.find(x => x.id === item.id);
-    return sum + (item.chosen === q.ans ? 1 : 0);
-  }, 0);
-  const essayScore = ESSAY_BANK.reduce((sum, item) => sum + (state.essayAutoScores[item.id] || 0), 0);
+  const mcqScore = state.completed.reduce((sum, x) => sum + (x.isCorrect ? 1 : 0), 0);
+  const essayScore = ESSAY_BANK.reduce((sum, x) => sum + (state.essayAutoScores[x.id] || 0), 0);
   const total = mcqScore + essayScore;
   document.getElementById("sum-total").textContent = `${total} / 60`;
   document.getElementById("sum-detail").textContent = `ปรนัย ${mcqScore} / 40 คะแนน • อัตนัย (ระบบตรวจ) ${essayScore} / 20 คะแนน`;
@@ -507,6 +587,7 @@ function renderAll() {
   renderProgress();
   renderStats();
   renderMcq();
+  renderDoneList();
   renderEssay();
   renderSummary();
 }
