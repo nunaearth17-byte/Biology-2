@@ -48,10 +48,7 @@
     .stat .k { font-size: .8rem; color: var(--muted); }
     .stat .v { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
 
-    .mode-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
-    .mode-group { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .mode-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: .9rem; }
-    .mode-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .info-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: .9rem; color: var(--muted); font-weight: 700; }
 
     .q-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; background: #fff; }
     .badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 10px; }
@@ -130,15 +127,11 @@
     <div class="stat"><div class="k">คะแนนรวม</div><div class="v" id="stat-total">0 / 60</div></div>
   </div>
 
-  <!-- ส่วนที่ 1: คิวข้อที่ยังไม่ทำ -->
+  <!-- ส่วนที่ 1: คิวข้อที่ยังไม่ทำ (เรียงตามเนื้อหา 1-40) -->
   <section id="sec-mcq">
-    <div class="mode-bar">
-      <div class="mode-group">
-        <span style="font-weight:700; font-size:.9rem;">โหมดข้อสอบ:</span>
-        <button class="mode-btn" id="btn-mode-order" onclick="setOrderMode('order')">เรียงตามเนื้อหา (1–40)</button>
-        <button class="mode-btn" id="btn-mode-random" onclick="setOrderMode('random')">สุ่มข้อ</button>
-      </div>
-      <span id="remain-label" style="font-size:.9rem; color:var(--muted); font-weight:700;">เหลือในคิว: 40 ข้อ</span>
+    <div class="info-bar">
+      <span>ลำดับ: เรียงตามเนื้อหา (1–40)</span>
+      <span id="remain-label">เหลือในคิว: 40 ข้อ</span>
     </div>
 
     <div class="q-card" id="mcq-active-card">
@@ -162,9 +155,9 @@
     </div>
   </section>
 
-  <!-- แท็บโจทย์ที่ทำไปแล้ว (เฉพาะข้อที่ทำแล้ว) -->
+  <!-- แท็บโจทย์ที่ทำไปแล้ว -->
   <section id="sec-done" class="hidden">
-    <div class="sub" style="margin-bottom:12px;">แสดงเฉพาะข้อที่ทำเสร็จแล้วในส่วนที่ 1 พร้อมเฉลยค้างไว้ (ข้อที่ยังไม่ทำจะไม่แสดงที่นี่)</div>
+    <div class="sub" style="margin-bottom:12px;">แสดงเฉพาะข้อที่ทำเสร็จแล้วในส่วนที่ 1 พร้อมเฉลยค้างไว้</div>
     <div id="done-list"></div>
   </section>
 
@@ -188,8 +181,7 @@
       <div id="sum-detail" style="color:var(--muted); margin-bottom:14px;"></div>
       <div id="sum-comment" style="font-weight:700; margin-bottom:18px;"></div>
       <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-        <button class="btn btn-success" onclick="resetQuiz('order')">เริ่มใหม่ (เรียงตามเนื้อหา)</button>
-        <button class="btn btn-primary" onclick="resetQuiz('random')">เริ่มใหม่ (สุ่มข้อ+ตัวเลือก)</button>
+        <button class="btn btn-success" onclick="resetQuiz()">เริ่มทำใหม่ (เรียง 1–40)</button>
         <button class="btn btn-danger" onclick="clearProgress()">ล้างคำตอบที่บันทึกไว้</button>
       </div>
     </div>
@@ -197,7 +189,7 @@
 </div>
 
 <script>
-const STORAGE_KEY = "bio_m5_extra_60_v2";
+const STORAGE_KEY = "bio_m5_extra_60_ordered_v1";
 
 const SVG_EMBRYO_SAC = `
   <svg width="460" height="230" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
@@ -287,29 +279,14 @@ const ESSAY_BANK = [
   { id: 10, part: "ส่วนที่ 3: จับคู่ภาพเนื้อเยื่อถาวรตามแล็บ", q: "10. ภาพกลุ่มเซลล์ที่อยู่ถัดออกมาจากท่อลำเลียงน้ำ พบลักษณะแผ่นที่มีรูพรุนคล้ายตะแกรง (Sieve plate) และมีเซลล์ขนาดเล็กติดอยู่ด้านข้าง", key: "Phloem | แหล่งที่พบ: มัดท่อลำเลียงในลำต้นพืช (เช่น ฟักทอง)", g1: ["phloem", "โฟลเอ็ม"], g2: ["ลำต้น", "มัดท่อ", "ฟักทอง", "พืช"] }
 ];
 
-function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
+function buildMcqQueue() {
+  return MCQ_BANK.map(q => ({ id: q.id, opts: [...q.opts], tempChosen: null }));
 }
 
-function buildMcqQueue(mode) {
-  const ids = MCQ_BANK.map(q => q.id);
-  const orderedIds = mode === "random" ? shuffle(ids) : ids;
-  return orderedIds.map(id => {
-    const q = MCQ_BANK.find(x => x.id === id);
-    return { id, opts: mode === "random" ? shuffle(q.opts) : [...q.opts], tempChosen: null };
-  });
-}
-
-function defaultState(mode = "order") {
+function defaultState() {
   return {
-    orderMode: mode,
-    queue: buildMcqQueue(mode),
-    completed: [], // { id, chosen, isCorrect, opts }
+    queue: buildMcqQueue(),
+    completed: [],
     essayAnswers: {},
     essayRevealed: {},
     essayAutoScores: {},
@@ -322,12 +299,12 @@ let state = loadState();
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultState("order");
+    if (!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed.queue) || !Array.isArray(parsed.completed)) return defaultState("order");
+    if (!Array.isArray(parsed.queue) || !Array.isArray(parsed.completed)) return defaultState();
     return parsed;
   } catch {
-    return defaultState("order");
+    return defaultState();
   }
 }
 
@@ -335,21 +312,8 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
-function setOrderMode(mode) {
-  state.orderMode = mode;
-  const doneIds = new Set(state.completed.map(x => x.id));
-  const remainingIds = MCQ_BANK.map(x => x.id).filter(id => !doneIds.has(id));
-  const nextIds = mode === "random" ? shuffle(remainingIds) : remainingIds;
-  state.queue = nextIds.map(id => {
-    const q = MCQ_BANK.find(x => x.id === id);
-    return { id, opts: mode === "random" ? shuffle(q.opts) : [...q.opts], tempChosen: null };
-  });
-  saveState();
-  renderAll();
-}
-
-function resetQuiz(mode) {
-  state = defaultState(mode);
+function resetQuiz() {
+  state = defaultState();
   saveState();
   renderAll();
   switchTab("mcq");
@@ -357,7 +321,7 @@ function resetQuiz(mode) {
 
 function clearProgress() {
   localStorage.removeItem(STORAGE_KEY);
-  state = defaultState("order");
+  state = defaultState();
   renderAll();
 }
 
@@ -394,8 +358,6 @@ function renderStats() {
 }
 
 function renderMcq() {
-  document.getElementById("btn-mode-order").classList.toggle("active", state.orderMode === "order");
-  document.getElementById("btn-mode-random").classList.toggle("active", state.orderMode === "random");
   document.getElementById("remain-label").textContent = `เหลือในคิว: ${state.queue.length} ข้อ`;
 
   const activeCard = document.getElementById("mcq-active-card");
@@ -410,8 +372,8 @@ function renderMcq() {
 
   const item = state.queue[0];
   const q = MCQ_BANK.find(x => x.id === item.id);
-  document.getElementById("mcq-badge").textContent = `${q.cat} • ข้อต้นฉบับ #${q.id}`;
-  document.getElementById("mcq-question").textContent = `${q.q}`;
+  document.getElementById("mcq-badge").textContent = `${q.cat} • ข้อที่ ${q.id} / 40`;
+  document.getElementById("mcq-question").textContent = `${q.id}. ${q.q}`;
 
   const diag = document.getElementById("mcq-diagram");
   if (q.diagram) {
@@ -485,7 +447,7 @@ function renderDoneList() {
     return `
       <div class="done-card">
         <div class="done-meta">
-          <span class="badge" style="margin:0;">ลำดับที่ทำ #${i + 1} • ข้อต้นฉบับ #${q.id}</span>
+          <span class="badge" style="margin:0;">ลำดับที่ทำ #${i + 1} • ข้อที่ ${q.id}</span>
           <span class="${rec.isCorrect ? "tag-ok" : "tag-bad"}">${rec.isCorrect ? "ถูก (+1)" : "ผิด (0)"}</span>
         </div>
         <div class="q-title" style="margin-bottom:6px;">${escapeHtml(q.q)}</div>
