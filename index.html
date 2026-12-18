@@ -6,88 +6,89 @@
   <title>แบบทดสอบชีววิทยาเพิ่มเติม ม.5 (60 คะแนน)</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-dark: #1e40af;
-      --ok-bg: #dcfce7;
-      --ok-bd: #16a34a;
-      --ok-tx: #14532d;
-      --mid-bg: #fef9c3;
-      --mid-bd: #ca8a04;
-      --mid-tx: #713f12;
-      --bad-bg: #fee2e2;
-      --bad-bd: #dc2626;
-      --bad-tx: #7f1d1d;
-      --info-bg: #eff6ff;
-      --info-bd: #3b82f6;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
+      --bg: #0b0f17;
+      --card: #111827;
+      --card-2: #0f172a;
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --ok-bg: #052e16;
+      --ok-bd: #22c55e;
+      --ok-tx: #86efac;
+      --mid-bg: #422006;
+      --mid-bd: #eab308;
+      --mid-tx: #fde047;
+      --bad-bg: #450a0a;
+      --bad-bd: #ef4444;
+      --bad-tx: #fca5a5;
+      --info-bg: #172554;
+      --info-bd: #60a5fa;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
     }
     * { box-sizing: border-box; font-family: "Sarabun", "Kanit", system-ui, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .app { max-width: 860px; margin: 0 auto; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
-    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 14px; }
-    h1 { font-size: 1.35rem; margin: 0; color: var(--primary-dark); }
+    .app { max-width: 860px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 14px; }
+    h1 { font-size: 1.35rem; margin: 0; color: #93c5fd; }
     .sub { color: var(--muted); font-size: .92rem; margin-top: 2px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tab-btn { border: 1px solid var(--border); background: var(--card-2); color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 700; }
+    .tab-btn.active { background: var(--primary-dark); color: #fff; border-color: var(--primary); }
 
-    .progress-wrap { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
-    .progress-top { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .progress-wrap { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; }
+    .progress-top { display: flex; justify-content: space-between; font-size: .9rem; font-weight: 700; color: #93c5fd; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
     .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .step-box { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; }
+    .step-box { background: #1e293b; border-radius: 999px; height: 10px; overflow: hidden; }
     .step-fill { height: 100%; width: 0%; background: var(--primary); transition: width .25s ease; }
-    .step-fill.part2 { background: #0f766e; }
+    .step-fill.part2 { background: #14b8a6; }
     .step-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: .8rem; color: var(--muted); margin-top: 5px; }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .stat { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; text-align: center; }
     .stat .k { font-size: .8rem; color: var(--muted); }
-    .stat .v { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); }
+    .stat .v { font-size: 1.2rem; font-weight: 800; color: #93c5fd; }
 
-    .info-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: .9rem; color: var(--muted); font-weight: 700; }
+    .info-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: .9rem; color: var(--muted); font-weight: 700; }
 
-    .q-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; background: #fff; }
-    .badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 10px; }
-    .q-title { font-size: 1.08rem; font-weight: 700; line-height: 1.6; margin-bottom: 12px; }
-    .diagram-box { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 12px; margin: 10px 0 14px; text-align: center; }
+    .q-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: var(--card-2); }
+    .badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #1e3a8a; color: #dbeafe; margin-bottom: 10px; }
+    .q-title { font-size: 1.08rem; font-weight: 700; line-height: 1.6; margin-bottom: 12px; color: var(--text); }
+    .diagram-box { border: 1px solid #334155; background: #000000; border-radius: 12px; padding: 12px; margin: 10px 0 14px; text-align: center; }
     .diagram-box svg { max-width: 100%; height: auto; }
     .diagram-cap { font-size: .85rem; color: var(--muted); margin-top: 6px; }
 
     .opts { display: flex; flex-direction: column; gap: 10px; }
-    .opt-btn { width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: #f8fafc; font-size: .98rem; line-height: 1.45; cursor: pointer; transition: .15s; }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--info-bg); }
+    .opt-btn { width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid #334155; background: #111827; color: var(--text); font-size: .98rem; line-height: 1.45; cursor: pointer; transition: .15s; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #172554; }
     .opt-btn:disabled { cursor: not-allowed; }
     .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); font-weight: 700; }
     .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-tx); }
 
-    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--info-bd); background: var(--info-bg); color: #1e3a8a; line-height: 1.55; display: none; }
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--info-bd); background: var(--info-bg); color: #bfdbfe; line-height: 1.55; display: none; }
     .feedback.ok { background: var(--ok-bg); border-left-color: var(--ok-bd); color: var(--ok-tx); display: block; }
     .feedback.mid { background: var(--mid-bg); border-left-color: var(--mid-bd); color: var(--mid-tx); display: block; }
     .feedback.bad { background: var(--bad-bg); border-left-color: var(--bad-bd); color: var(--bad-tx); display: block; }
 
     .nav-row { display: flex; gap: 10px; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; }
     .btn { border: none; border-radius: 10px; padding: 11px 16px; font-weight: 700; cursor: pointer; font-size: .95rem; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-success { background: #16a34a; color: #fff; }
-    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-primary { background: var(--primary-dark); color: #fff; }
+    .btn-primary:hover { background: var(--primary); }
+    .btn-secondary { background: #1e293b; color: var(--text); border: 1px solid #334155; }
+    .btn-success { background: #15803d; color: #fff; }
+    .btn-danger { background: #b91c1c; color: #fff; }
 
-    .done-card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #f8fafc; }
+    .done-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: var(--card-2); }
     .done-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
-    .tag-ok { background: var(--ok-bg); color: var(--ok-tx); padding: 3px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
-    .tag-bad { background: var(--bad-bg); color: var(--bad-tx); padding: 3px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .tag-ok { background: var(--ok-bg); color: var(--ok-tx); border: 1px solid var(--ok-bd); padding: 3px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .tag-bad { background: var(--bad-bg); color: var(--bad-tx); border: 1px solid var(--bad-bd); padding: 3px 9px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
 
-    textarea { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .96rem; line-height: 1.5; }
-    .essay-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fff; }
+    textarea { width: 100%; border: 1.5px solid #334155; background: #0b0f17; color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: .96rem; line-height: 1.5; }
+    .essay-item { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: var(--card-2); }
     .essay-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
-    .score-pill { font-size: .85rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #e2e8f0; color: var(--text); }
-    .summary-card { text-align: center; padding: 24px; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; }
-    .big-score { font-size: 2.4rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0; }
+    .score-pill { font-size: .85rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .summary-card { text-align: center; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-2); }
+    .big-score { font-size: 2.4rem; font-weight: 800; color: #93c5fd; margin: 8px 0; }
     .hidden { display: none; }
   </style>
 </head>
@@ -127,11 +128,10 @@
     <div class="stat"><div class="k">คะแนนรวม</div><div class="v" id="stat-total">0 / 60</div></div>
   </div>
 
-  <!-- ส่วนที่ 1: คิวข้อที่ยังไม่ทำ (เรียงตามเนื้อหา 1-40) -->
   <section id="sec-mcq">
     <div class="info-bar">
       <span>ลำดับ: เรียงตามเนื้อหา (1–40)</span>
-      <span id="remain-label">เหลือ: 40 ข้อ</span>
+      <span id="remain-label">เหลือในคิว: 40 ข้อ</span>
     </div>
 
     <div class="q-card" id="mcq-active-card">
@@ -142,7 +142,7 @@
       <div class="feedback" id="mcq-feedback"></div>
       <div class="nav-row">
         <button class="btn btn-primary" id="commit-next-btn" onclick="finishCurrentMcqAndMove()" disabled>
-          ส่งและเฉลย →
+          ยืนยันดูเฉลยและตัดออกจากคิว →
         </button>
       </div>
     </div>
@@ -155,13 +155,11 @@
     </div>
   </section>
 
-  <!-- แท็บโจทย์ที่ทำไปแล้ว -->
   <section id="sec-done" class="hidden">
     <div class="sub" style="margin-bottom:12px;">แสดงเฉพาะข้อที่ทำเสร็จแล้วในส่วนที่ 1 พร้อมเฉลยค้างไว้</div>
     <div id="done-list"></div>
   </section>
 
-  <!-- ส่วนที่ 2 -->
   <section id="sec-essay" class="hidden">
     <div class="sub" style="margin-bottom:12px;">
       พิมพ์คำตอบลงในช่อง แล้วกด <b>ตรวจอัตโนมัติ</b> (ระบบตรวจจากคำสำคัญ ข้อละ 2 คะแนน) หรือกด <b>ดูแนวคำตอบ</b>
@@ -173,7 +171,6 @@
     </div>
   </section>
 
-  <!-- สรุปคะแนน -->
   <section id="sec-summary" class="hidden">
     <div class="summary-card">
       <div class="badge">สรุปผลคะแนนทั้งหมด</div>
@@ -189,36 +186,36 @@
 </div>
 
 <script>
-const STORAGE_KEY = "bio_m5_extra_60_ordered_v1";
+const STORAGE_KEY = "bio_m5_extra_60_dark_v1";
 
 const SVG_EMBRYO_SAC = `
   <svg width="460" height="230" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="230" cy="115" rx="190" ry="96" fill="#eef2ff" stroke="#3b82f6" stroke-width="3"/>
-    <text x="230" y="28" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="bold">ด้าน Chalaza (ตรงข้ามไมโครไพล์)</text>
-    <circle cx="170" cy="62" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="170" y="67" text-anchor="middle" font-size="13" font-weight="bold">(1)</text>
-    <circle cx="230" cy="54" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="230" y="59" text-anchor="middle" font-size="13" font-weight="bold">(1)</text>
-    <circle cx="290" cy="62" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="290" y="67" text-anchor="middle" font-size="13" font-weight="bold">(1)</text>
-    <circle cx="212" cy="116" r="17" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="212" y="121" text-anchor="middle" font-size="13" font-weight="bold">(2)</text>
-    <circle cx="248" cy="116" r="17" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="248" y="121" text-anchor="middle" font-size="13" font-weight="bold">(2)</text>
-    <circle cx="175" cy="168" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="175" y="173" text-anchor="middle" font-size="13" font-weight="bold">(3)</text>
-    <circle cx="230" cy="174" r="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><text x="230" y="179" text-anchor="middle" font-size="13" font-weight="bold">(4)</text>
-    <circle cx="285" cy="168" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="285" y="173" text-anchor="middle" font-size="13" font-weight="bold">(3)</text>
-    <text x="230" y="218" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="bold">ช่องไมโครไพล์ (Micropyle)</text>
+    <ellipse cx="230" cy="115" rx="190" ry="96" fill="#0f172a" stroke="#60a5fa" stroke-width="3"/>
+    <text x="230" y="28" text-anchor="middle" font-size="13" fill="#93c5fd" font-weight="bold">ด้าน Chalaza (ตรงข้ามไมโครไพล์)</text>
+    <circle cx="170" cy="62" r="18" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/><text x="170" y="67" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="bold">(1)</text>
+    <circle cx="230" cy="54" r="18" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/><text x="230" y="59" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="bold">(1)</text>
+    <circle cx="290" cy="62" r="18" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/><text x="290" y="67" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="bold">(1)</text>
+    <circle cx="212" cy="116" r="17" fill="#78350f" stroke="#fbbf24" stroke-width="2"/><text x="212" y="121" text-anchor="middle" font-size="13" fill="#fef3c7" font-weight="bold">(2)</text>
+    <circle cx="248" cy="116" r="17" fill="#78350f" stroke="#fbbf24" stroke-width="2"/><text x="248" y="121" text-anchor="middle" font-size="13" fill="#fef3c7" font-weight="bold">(2)</text>
+    <circle cx="175" cy="168" r="18" fill="#14532d" stroke="#4ade80" stroke-width="2"/><text x="175" y="173" text-anchor="middle" font-size="13" fill="#dcfce7" font-weight="bold">(3)</text>
+    <circle cx="230" cy="174" r="20" fill="#7f1d1d" stroke="#f87171" stroke-width="2.5"/><text x="230" y="179" text-anchor="middle" font-size="13" fill="#fee2e2" font-weight="bold">(4)</text>
+    <circle cx="285" cy="168" r="18" fill="#14532d" stroke="#4ade80" stroke-width="2"/><text x="285" y="173" text-anchor="middle" font-size="13" fill="#dcfce7" font-weight="bold">(3)</text>
+    <text x="230" y="218" text-anchor="middle" font-size="13" fill="#f8fafc" font-weight="bold">ช่องไมโครไพล์ (Micropyle)</text>
   </svg>
   <div class="diagram-cap">แผนภาพถุงเอ็มบริโอ (Embryo sac) ที่เจริญเต็มที่ (7 เซลล์ 8 นิวเคลียส)</div>
 `;
 
 const SVG_TISSUE_GUIDE = `
   <svg width="520" height="120" viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg">
-    <rect x="10" y="18" width="150" height="72" rx="10" fill="#f1f5f9" stroke="#64748b"/>
-    <text x="85" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Parenchyma</text>
-    <text x="85" y="64" text-anchor="middle" font-size="11" fill="#475569">ผนังบาง มีช่องว่าง</text>
-    <rect x="185" y="18" width="150" height="72" rx="10" fill="#ecfdf5" stroke="#10b981"/>
-    <text x="260" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Collenchyma</text>
-    <text x="260" y="64" text-anchor="middle" font-size="11" fill="#047857">หนาตามมุมเซลล์</text>
-    <rect x="360" y="18" width="150" height="72" rx="10" fill="#fef2f2" stroke="#ef4444"/>
-    <text x="435" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Sclerenchyma</text>
-    <text x="435" y="64" text-anchor="middle" font-size="11" fill="#b91c1c">ผนังหนามาก (ลิกนิน)</text>
+    <rect x="10" y="18" width="150" height="72" rx="10" fill="#1e293b" stroke="#94a3b8"/>
+    <text x="85" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#f8fafc">Parenchyma</text>
+    <text x="85" y="64" text-anchor="middle" font-size="11" fill="#cbd5e1">ผนังบาง มีช่องว่าง</text>
+    <rect x="185" y="18" width="150" height="72" rx="10" fill="#064e3b" stroke="#34d399"/>
+    <text x="260" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#ecfdf5">Collenchyma</text>
+    <text x="260" y="64" text-anchor="middle" font-size="11" fill="#a7f3d0">หนาตามมุมเซลล์</text>
+    <rect x="360" y="18" width="150" height="72" rx="10" fill="#7f1d1d" stroke="#f87171"/>
+    <text x="435" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#fef2f2">Sclerenchyma</text>
+    <text x="435" y="64" text-anchor="middle" font-size="11" fill="#fecaca">ผนังหนามาก (ลิกนิน)</text>
   </svg>
   <div class="diagram-cap">ภาพเปรียบเทียบลักษณะเด่นของเนื้อเยื่อถาวรพื้นฐาน</div>
 `;
