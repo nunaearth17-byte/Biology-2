@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แบบทดสอบชีววิทยาเพิ่มเติม ม.5 (50 ข้อ)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --ok-bg: #dcfce7;
+      --ok-bd: #16a34a;
+      --ok-tx: #14532d;
+      --bad-bg: #fee2e2;
+      --bad-bd: #dc2626;
+      --bad-tx: #7f1d1d;
+      --info-bg: #eff6ff;
+      --info-bd: #3b82f6;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; font-family: "Sarabun", "Kanit", system-ui, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .app { max-width: 820px; margin: 0 auto; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+    header { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { font-size: 1.35rem; margin: 0; color: var(--primary-dark); }
+    .sub { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .stat .k { font-size: .8rem; color: var(--muted); }
+    .stat .v { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); }
+    .q-card { border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; background: #fff; }
+    .badge { display: inline-block; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: var(--primary-dark); margin-bottom: 10px; }
+    .q-title { font-size: 1.08rem; font-weight: 700; line-height: 1.6; margin-bottom: 14px; }
+    .diagram-box { border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 12px; margin: 12px 0 16px; text-align: center; }
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .diagram-cap { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--border); background: #f8fafc; font-size: .98rem; line-height: 1.45; cursor: pointer; transition: .15s; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--info-bg); }
+    .opt-btn:disabled { cursor: not-allowed; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-bd); color: var(--ok-tx); font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad-bd); color: var(--bad-tx); }
+    .feedback { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border-left: 4px solid var(--info-bd); background: var(--info-bg); color: #1e3a8a; line-height: 1.55; display: none; }
+    .feedback.ok { background: var(--ok-bg); border-left-color: var(--ok-bd); color: var(--ok-tx); }
+    .feedback.bad { background: var(--bad-bg); border-left-color: var(--bad-bd); color: var(--bad-tx); }
+    .nav-row { display: flex; gap: 10px; justify-content: space-between; margin-top: 16px; flex-wrap: wrap; }
+    .btn { border: none; border-radius: 10px; padding: 11px 16px; font-weight: 700; cursor: pointer; font-size: .95rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    textarea, input[type="text"] { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: .96rem; line-height: 1.5; }
+    .essay-item { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fff; }
+    .self-grade { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+    .summary-card { text-align: center; padding: 24px; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; }
+    .big-score { font-size: 2.4rem; font-weight: 800; color: var(--primary-dark); margin: 8px 0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>แบบทดสอบชีววิทยาเพิ่มเติม ม.5</h1>
+      <div class="sub">ตอนที่ 1: ปรนัย 40 ข้อ (สุ่มข้อ+ตัวเลือก) • ตอนที่ 2: อัตนัย 10 ข้อ</div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-mcq" onclick="switchTab('mcq')">ตอนที่ 1 (40 ข้อ)</button>
+      <button class="tab-btn" id="tab-essay" onclick="switchTab('essay')">ตอนที่ 2 (10 ข้อ)</button>
+      <button class="tab-btn" id="tab-summary" onclick="switchTab('summary')">สรุปคะแนน</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="k">คะแนนปรนัย</div><div class="v" id="stat-mcq">0 / 40</div></div>
+    <div class="stat"><div class="k">คะแนนอัตนัย (ประเมินเอง)</div><div class="v" id="stat-essay">0 / 10</div></div>
+    <div class="stat"><div class="k">คะแนนรวม</div><div class="v" id="stat-total">0 / 50</div></div>
+  </div>
+
+  <!-- ตอนที่ 1 -->
+  <section id="sec-mcq">
+    <div class="q-card">
+      <div class="badge" id="mcq-badge">หมวดที่ 1 • ข้อที่ 1 / 40</div>
+      <div class="q-title" id="mcq-question"></div>
+      <div class="diagram-box hidden" id="mcq-diagram"></div>
+      <div class="opts" id="mcq-options"></div>
+      <div class="feedback" id="mcq-feedback"></div>
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="prevMcq()">← ข้อก่อนหน้า</button>
+        <button class="btn btn-primary" onclick="nextMcq()">ข้อถัดไป →</button>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="reshuffleAll()">🔀 สลับข้อและตัวเลือกใหม่ทั้งหมด</button>
+      <button class="btn btn-primary" onclick="switchTab('essay')">ไปตอนที่ 2 (อัตนัย) →</button>
+    </div>
+  </section>
+
+  <!-- ตอนที่ 2 -->
+  <section id="sec-essay" class="hidden">
+    <div class="sub" style="margin-bottom:12px;">
+      พิมพ์คำตอบหรือเลือกเนื้อเยื่อตามแล็บ จากนั้นกด <b>ตรวจแนวคำตอบ</b> และกด <b>ได้คะแนน / ไม่ได้คะแนน</b> เพื่อรวมคะแนน
+    </div>
+    <div id="essay-list"></div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" onclick="switchTab('mcq')">← กลับตอนที่ 1</button>
+      <button class="btn btn-primary" onclick="switchTab('summary')">ดูสรุปคะแนนรวม →</button>
+    </div>
+  </section>
+
+  <!-- สรุปคะแนน -->
+  <section id="sec-summary" class="hidden">
+    <div class="summary-card">
+      <div class="badge">สรุปผลคะแนนทั้งหมด</div>
+      <div class="big-score" id="sum-total">0 / 50</div>
+      <div id="sum-detail" style="color:var(--muted); margin-bottom:14px;"></div>
+      <div id="sum-comment" style="font-weight:700; margin-bottom:18px;"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-success" onclick="reshuffleAll()">เริ่มทำใหม่ (สุ่มข้อ+ตัวเลือกใหม่)</button>
+        <button class="btn btn-danger" onclick="clearProgress()">ล้างคำตอบที่บันทึกไว้</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const STORAGE_KEY = "bio_m5_extra_50_v1";
+
+// รูป SVG ประกอบ
+const SVG_EMBRYO_SAC = `
+  <svg width="460" height="230" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="230" cy="115" rx="190" ry="96" fill="#eef2ff" stroke="#3b82f6" stroke-width="3"/>
+    <text x="230" y="28" text-anchor="middle" font-size="13" fill="#1e3a8a" font-weight="bold">ด้าน Chalaza (ตรงข้ามไมโครไพล์)</text>
+    <!-- (1) Antipodals -->
+    <circle cx="170" cy="62" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="170" y="67" text-anchor="middle" font-size="13" font-weight="bold">(1)</text>
+    <circle cx="230" cy="54" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="230" y="59" text-anchor="middle" font-size="13" font-weight="bold">(1)</text>
+    <circle cx="290" cy="62" r="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/><text x="290" y="67" text-anchor="middle" font-size="13" font-weight="bold">(1)</text>
+    <!-- (2) Polar nuclei -->
+    <circle cx="212" cy="116" r="17" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="212" y="121" text-anchor="middle" font-size="13" font-weight="bold">(2)</text>
+    <circle cx="248" cy="116" r="17" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="248" y="121" text-anchor="middle" font-size="13" font-weight="bold">(2)</text>
+    <!-- (3) Synergids & (4) Egg cell -->
+    <circle cx="175" cy="168" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="175" y="173" text-anchor="middle" font-size="13" font-weight="bold">(3)</text>
+    <circle cx="230" cy="174" r="20" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><text x="230" y="179" text-anchor="middle" font-size="13" font-weight="bold">(4)</text>
+    <circle cx="285" cy="168" r="18" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="285" y="173" text-anchor="middle" font-size="13" font-weight="bold">(3)</text>
+    <text x="230" y="218" text-anchor="middle" font-size="13" fill="#0f172a" font-weight="bold">ช่องไมโครไพล์ (Micropyle)</text>
+  </svg>
+  <div class="diagram-cap">แผนภาพถุงเอ็มบริโอ (Embryo sac) ที่เจริญเต็มที่ (7 เซลล์ 8 นิวเคลียส)</div>
+`;
+
+const SVG_TISSUE_GUIDE = `
+  <svg width="520" height="120" viewBox="0 0 520 120" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="18" width="150" height="72" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+    <text x="85" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">Parenchyma</text>
+    <text x="85" y="64" text-anchor="middle" font-size="11" fill="#475569">ผนังบาง มีช่องว่าง</text>
+    <rect x="185" y="18" width="150" height="72" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+    <text x="260" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Collenchyma</text>
+    <text x="260" y="64" text-anchor="middle" font-size="11" fill="#047857">หนาตามมุมเซลล์</text>
+    <rect x="360" y="18" width="150" height="72" rx="10" fill="#fef2f2" stroke="#ef4444"/>
+    <text x="435" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#991b1b">Sclerenchyma</text>
+    <text x="435" y="64" text-anchor="middle" font-size="11" fill="#b91c1c">ผนังหนามาก (ลิกนิน)</text>
+  </svg>
+  <div class="diagram-cap">ภาพเปรียบเทียบลักษณะเด่นของเนื้อเยื่อถาวรพื้นฐาน</div>
+`;
+
+const MCQ_BANK = [
+  // หมวดที่ 1 (1-10)
+  { id: 1, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "ในโครงสร้างของดอกไม้ โครงสร้างใดทำหน้าที่สร้างเซลล์สืบพันธุ์เพศผู้ (Male gametophyte)", opts: ["อับเรณู (Anther)", "ยอดเกสรเพศเมีย (Stigma)", "ออวุล (Ovule)", "รังไข่ (Ovary)"], ans: "อับเรณู (Anther)", exp: "อับเรณูสร้างไมโครสปอร์และพัฒนาเป็นละอองเรณู (แกมีโทไฟต์เพศผู้)" },
+  { id: 2, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "โครงสร้างใดของดอกที่จะพัฒนาไปเป็น \"ผล\" และ \"เมล็ด\" ตามลำดับภายหลังการปฏิสนธิ", opts: ["กลีบเลี้ยง และ รังไข่", "รังไข่ และ ออวุล", "ฐานรองดอก และ ออวุล", "ออวุล และ ไข่ (Egg cell)"], ans: "รังไข่ และ ออวุล", exp: "รังไข่พัฒนาเป็นผล และออวุลภายในพัฒนาเป็นเมล็ด" },
+  { id: 3, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "ดอกไม้ที่มีส่วนประกอบครบทั้ง 4 ส่วน ได้แก่ กลีบเลี้ยง กลีบดอก เกสรเพศผู้ และเกสรเพศเมีย เรียกว่าอะไร", opts: ["ดอกสมบูรณ์เพศ (Perfect flower)", "ดอกสมบูรณ์ (Complete flower)", "ดอกเดี่ยว (Solitary flower)", "ดอกไม่สมบูรณ์เพศ (Imperfect flower)"], ans: "ดอกสมบูรณ์ (Complete flower)", exp: "ดอกสมบูรณ์ (Complete flower) คือดอกที่มีครบทั้ง 4 วง" },
+  { id: 4, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "พืชในข้อใดมีดอกแบบ \"ดอกไม่สมบูรณ์เพศ\" (Imperfect flower) และ \"ดอกไม่สมบูรณ์\" (Incomplete flower) เสมอ", opts: ["ดอกชบา", "ดอกกุหลาบ", "ดอกตำลึง", "ดอกบัวหลวง"], ans: "ดอกตำลึง", exp: "ตำลึงมีดอกแยกเพศ (ขาดเกสรเพศผู้หรือเพศเมียอย่างใดอย่างหนึ่ง) จึงเป็นทั้งดอกไม่สมบูรณ์เพศและดอกไม่สมบูรณ์" },
+  { id: 5, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "พืชชนิดหนึ่งมีต้น A ที่มีเฉพาะดอกเกสรเพศผู้ และต้น B ที่มีเฉพาะดอกเกสรเพศเมีย พืชชนิดนี้จัดเป็นพืชประเภทใด", opts: ["พืชดอกสมบูรณ์เพศ", "พืชดอกเดี่ยว", "Monoecious plant", "Dioecious plant"], ans: "Dioecious plant", exp: "แยกต้นเพศผู้และเพศเมียชัดเจน เรียกว่า Dioecious plant" },
+  { id: 6, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "ข้อใดเป็นลักษณะของ \"ดอกที่มีรังไข่เหนือวงกลีบ\" (Hypogynous flower / Superior ovary)", opts: ["ฐานรองดอกเจริญหุ้มรังไข่ไว้ทั้งหมด กลีบดอกติดอยู่เหนือรังไข่", "กลีบเลี้ยง กลีบดอก และเกสรเพศผู้ติดอยู่บนฐานรองดอกใต้รังไข่", "ฐานรองดอกเจริญเป็นรูปถ้วยโอบรอบรังไข่แต่ไม่เชื่อมติดกัน", "รังไข่อยู่ต่ำกว่าตำแหน่งการติดของกลีบเลี้ยงและกลีบดอก"], ans: "กลีบเลี้ยง กลีบดอก และเกสรเพศผู้ติดอยู่บนฐานรองดอกใต้รังไข่", exp: "รังไข่เหนือวงกลีบมีโครงสร้างวงอื่นแทรกอยู่ต่ำกว่ารังไข่" },
+  { id: 7, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "ตัวอย่างพืชที่มีดอกแบบ \"รังไข่ใต้วงกลีบ\" (Epigynous flower / Inferior ovary) คือข้อใด", opts: ["มะเขือ, พริก", "แตงกวา, ฟักทอง", "กุหลาบ, ท้อ", "ถั่ว, ชบา"], ans: "แตงกวา, ฟักทอง", exp: "แตงกวาและฟักทองมีรังไข่ฝังอยู่ใต้ฐานรองดอก/วงกลีบ" },
+  { id: 8, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "ข้อใดกล่าวถูกต้องเกี่ยวกับ \"ดอกช่อ\" (Inflorescence flower)", opts: ["เป็นดอกที่มีขนาดใหญ่และมีเพียงดอกเดียวอยู่บนก้านดอก", "เป็นกลุ่มของดอกหลายๆ ดอกที่อยู่บนก้านช่อดอกเดียวกัน", "เป็นดอกที่มีเกสรเพศผู้และเกสรเพศเมียอยู่ภายในดอกเดียวกัน", "เป็นดอกที่เกิดจากรังไข่หลายอันในดอกเดียวกัน"], ans: "เป็นกลุ่มของดอกหลายๆ ดอกที่อยู่บนก้านช่อดอกเดียวกัน", exp: "ดอกช่อประกอบด้วยดอกย่อยหลายดอกบนแกนหรือก้านช่อเดียวกัน" },
+  { id: 9, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "ดอกไม้ที่ขาดกลีบเลี้ยงและกลีบดอก แต่มีทั้งเกสรเพศผู้และเกสรเพศเมียครบถ้วน จัดเป็นดอกประเภทใด", opts: ["ดอกสมบูรณ์ และ ดอกสมบูรณ์เพศ", "ดอกสมบูรณ์ และ ดอกไม่สมบูรณ์เพศ", "ดอกไม่สมบูรณ์ และ ดอกสมบูรณ์เพศ", "ดอกไม่สมบูรณ์ และ ดอกไม่สมบูรณ์เพศ"], ans: "ดอกไม่สมบูรณ์ และ ดอกสมบูรณ์เพศ", exp: "ขาดวงกลีบจึงเป็นดอกไม่สมบูรณ์ แต่มีครบ 2 เพศจึงเป็นดอกสมบูรณ์เพศ" },
+  { id: 10, cat: "หมวดที่ 1: ส่วนประกอบและประเภทของดอก", q: "ส่วนใดของดอกที่เป็น \"Female gametophyte\" (แกมีโทไฟต์เพศเมีย) ในพืชดอก", opts: ["รังไข่ (Ovary)", "ถุงเอ็มบริโอ (Embryo sac)", "ออวุล (Ovule)", "ละอองเรณู (Pollen grain)"], ans: "ถุงเอ็มบริโอ (Embryo sac)", exp: "ถุงเอ็มบริโอคือแกมีโทไฟต์เพศเมียที่เจริญเต็มที่ภายในออวุล" },
+
+  // หมวดที่ 2 (11-20)
+  { id: 11, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "เซลล์ตั้งต้น Microspore mother cell (2n) จำนวน 1 เซลล์ เมื่อผ่านการแบ่งเซลล์เสร็จสมบูรณ์จะได้ละอองเรณู (Pollen grain) กี่เซลล์", opts: ["1 เซลล์", "2 เซลล์", "4 เซลล์", "8 เซลล์"], ans: "4 เซลล์", exp: "แบ่งไมโอซิส 1 ครั้งได้ไมโครสปอร์ 4 เซลล์ และเจริญเป็นละอองเรณู 4 เม็ด" },
+  { id: 12, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "เซลล์ตั้งต้น Megaspore mother cell (2n) จำนวน 1 เซลล์ เมื่อผ่านการแบ่งเซลล์แบบ Meiosis จะได้ Megaspore ที่เจริญต่อไปเป็นถุงเอ็มบริโอ (Embryo sac) จำนวนกี่เซลล์", opts: ["1 เซลล์ (อีก 3 เซลล์สลายตัว)", "2 เซลล์ (อีก 2 เซลล์สลายตัว)", "3 เซลล์ (อีก 1 เซลล์สลายตัว)", "4 เซลล์ (เจริญทั้งหมด)"], ans: "1 เซลล์ (อีก 3 เซลล์สลายตัว)", exp: "ในพืชดอกทั่วไปเหลือเมกะสปอร์ที่ทำงานได้เพียง 1 เซลล์" },
+  { id: 13, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "ลำดับการแบ่งเซลล์ในการสร้างเซลล์สืบพันธุ์ของพืชดอก ข้อใดถูกต้อง", opts: ["Mitosis ก่อน แล้วจึงแบ่งแบบ Meiosis", "Meiosis ก่อน แล้วจึงแบ่งแบบ Mitosis", "แบ่งแบบ Mitosis เพียงอย่างเดียว", "แบ่งแบบ Meiosis เพียงอย่างเดียว"], ans: "Meiosis ก่อน แล้วจึงแบ่งแบบ Mitosis", exp: "แบ่งไมโอซิสลดจำนวนโครโมโซมเป็น n ก่อน แล้วแบ่งไมโทซิสสร้างแกมีโทไฟต์" },
+  { id: 14, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "ในกระบวนการปฏิสนธิคู่ (Double fertilization) สเปิร์มเซลล์ที่ 1 (n) ผสมกับเซลล์ไข่ (n) จะได้ผลลัพธ์ใด และมีจำนวนชุดโครโมโซมเท่าใด", opts: ["เอนโดสเปิร์ม (3n)", "ไซโกต (2n) → เอ็มบริโอ (2n)", "ไซโกต (3n) → เอ็มบริโอ (3n)", "โพลาร์นิวคลีไอ (2n)"], ans: "ไซโกต (2n) → เอ็มบริโอ (2n)", exp: "สเปิร์ม (n) + ไข่ (n) ได้ไซโกต (2n) แล้วเจริญเป็นเอ็มบริโอ (2n)" },
+  { id: 15, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "ในกระบวนการปฏิสนธิคู่ สเปิร์มเซลล์ที่ 2 (n) ผสมกับโพลาร์นิวคลีไอ (n + n) จะได้ผลลัพธ์ใด และมีจำนวนชุดโครโมโซมเท่าใด", opts: ["ไซโกต (2n)", "เอ็มบริโอ (2n)", "เอนโดสเปิร์ม (3n)", "เปลือกหุ้มเมล็ด (2n)"], ans: "เอนโดสเปิร์ม (3n)", exp: "สเปิร์ม (n) + โพลาร์นิวคลีไอ (2n) ได้เอนโดสเปิร์ม (3n)" },
+  { id: 16, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "จากแผนภาพ เมื่อหลอดละอองเรณูแทงผ่านช่องไมโครไพล์เข้ามา สเปิร์มจะเข้าผสมกับเซลล์หมายเลขใดเพื่อเจริญไปเป็น \"ไซโกต (Zygote)\" และ \"เอ็มบริโอ (Embryo)\"", opts: ["หมายเลข 1", "หมายเลข 2", "หมายเลข 3", "หมายเลข 4"], ans: "หมายเลข 4", exp: "หมายเลข (4) คือ Egg cell (เซลล์ไข่)", diagram: SVG_EMBRYO_SAC },
+  { id: 17, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "จากแผนภาพ บริเวณหมายเลขใดที่จะเกิดการปฏิสนธิครั้งที่ 2 เพื่อเจริญไปเป็น \"เอนโดสเปิร์ม (Endosperm)\" สำหรับสะสมอาหารเลี้ยงเอ็มบริโอ", opts: ["หมายเลข 1", "หมายเลข 2", "หมายเลข 3", "หมายเลข 4"], ans: "หมายเลข 2", exp: "หมายเลข (2) คือ Polar nuclei", diagram: SVG_EMBRYO_SAC },
+  { id: 18, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "เซลล์หมายเลข (3) ที่อยู่ขนาบข้างเซลล์หมายเลข (4) มีชื่อเรียกว่าอะไร และทำหน้าที่ใด", opts: ["Antipodals ทำหน้าที่สร้างอาหาร", "Synergids ทำหน้าที่ช่วยนำทางหลอดละอองเรณูเข้าสู่เซลล์ไข่", "Polar nuclei ทำหน้าที่ผสมกับสเปิร์ม", "Egg cell ทำหน้าที่เจริญเป็นต้นอ่อน"], ans: "Synergids ทำหน้าที่ช่วยนำทางหลอดละอองเรณูเข้าสู่เซลล์ไข่", exp: "Synergids อยู่ขนาบข้างเซลล์ไข่และช่วยนำทางหลอดละอองเรณู", diagram: SVG_EMBRYO_SAC },
+  { id: 19, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "ภายหลังการปฏิสนธิ กลุ่มเซลล์หมายเลข (1) และ (3) จะมีการเปลี่ยนแปลงอย่างไร", opts: ["เจริญไปเป็นเปลือกหุ้มเมล็ด", "เจริญไปเป็นเนื้อผล", "สลายตัวไปในที่สุด", "แบ่งตัวกลายเป็นใบเลี้ยง"], ans: "สลายตัวไปในที่สุด", exp: "Antipodals และ Synergids มักสลายตัวหลังการปฏิสนธิ", diagram: SVG_EMBRYO_SAC },
+  { id: 20, cat: "หมวดที่ 2: การสร้างเซลล์สืบพันธุ์และการปฏิสนธิ", q: "หากนับจำนวนนิวเคลียสทั้งหมดที่อยู่ภายในถุงเอ็มบริโอ (Embryo sac) ที่เจริญเต็มที่แล้ว (หมายเลข 1, 2, 3, 4 รวมกัน) จะมีทั้งหมดกี่นิวเคลียส", opts: ["4 นิวเคลียส", "6 นิวเคลียส", "7 นิวเคลียส", "8 นิวเคลียส"], ans: "8 นิวเคลียส", exp: "ประกอบด้วย 3+2+2+1 = 8 นิวเคลียส (ใน 7 เซลล์ เพราะตรงกลางมี 2 นิวเคลียสใน 1 เซลล์)", diagram: SVG_EMBRYO_SAC },
+
+  // หมวดที่ 3 (21-25)
+  { id: 21, cat: "หมวดที่ 3: ผลและเมล็ด", q: "ข้อใดเป็นความหมายของ \"ผลเดี่ยว\" (Simple fruit)", opts: ["ผลที่เจริญมาจากรังไข่เดียวในดอกเดียว", "ผลที่เจริญมาจากหลายรังไข่ในดอกเดียวกัน", "ผลที่เจริญมาจากหลายดอกที่อยู่รวมกันเป็นช่อดอก", "ผลที่เจริญมาจากฐานรองดอกเพียงอย่างเดียว"], ans: "ผลที่เจริญมาจากรังไข่เดียวในดอกเดียว", exp: "ผลเดี่ยวเกิดจากรังไข่ 1 อันในดอกเดียว" },
+  { id: 22, cat: "หมวดที่ 3: ผลและเมล็ด", q: "พืชในข้อใดมีผลจัดเป็น \"ผลกลุ่ม\" (Aggregate fruit) ทั้งหมด", opts: ["มะม่วง, มะพร้าว, แตงโม", "น้อยหน่า, สตรอว์เบอร์รี, กระดังงา", "สับปะรด, ขนุน, ยอ", "ลำไย, เงาะ, มังคุด"], ans: "น้อยหน่า, สตรอว์เบอร์รี, กระดังงา", exp: "ผลกลุ่มเกิดจากดอกเดียวที่มีหลายแยกย่อยของรังไข่" },
+  { id: 23, cat: "หมวดที่ 3: ผลและเมล็ด", q: "\"สับปะรด\" และ \"ขนุน\" จัดเป็นผลชนิดใด เพราะเหตุใด", opts: ["ผลเดี่ยว เพราะเกิดจากดอกเดี่ยวที่มีรังไข่ขนาดใหญ่", "ผลกลุ่ม เพราะเกิดจากดอกเดียวที่มีหลายรังไข่", "ผลรวม เพราะเกิดจากดอกย่อยหลายดอกในช่อดอกเดียวกันเชื่อมรวมกัน", "ผลเทียม เพราะเนื้อผลเกิดจากกลีบเลี้ยงเท่านั้น"], ans: "ผลรวม เพราะเกิดจากดอกย่อยหลายดอกในช่อดอกเดียวกันเชื่อมรวมกัน", exp: "ผลรวมเกิดจากดอกย่อยหลายดอกในช่อดอกเดียวกันรวมกัน" },
+  { id: 24, cat: "หมวดที่ 3: ผลและเมล็ด", q: "เนื้อของ \"ผลแอปเปิ้ล\" ส่วนที่เรานิยมรับประทานเจริญมาจากโครงสร้างใดของดอก", opts: ["รังไข่ (Ovary)", "ฐานรองดอก (Receptacle)", "ออวุล (Ovule)", "กลีบดอก (Petal)"], ans: "ฐานรองดอก (Receptacle)", exp: "เนื้อแอปเปิ้ลส่วนใหญ่เจริญมาจากฐานรองดอก (จัดเป็นผลเทียม/Pome)" },
+  { id: 25, cat: "หมวดที่ 3: ผลและเมล็ด", q: "เมล็ด \"ข้าวสาร\" ที่เรารับประทานเป็นประจำ ส่วนใหญ่คือโครงสร้างใดของเมล็ดพืชใบเลี้ยงเดี่ยว", opts: ["เอนโดสเปิร์ม (Endosperm)", "ใบเลี้ยง (Cotyledon)", "เปลือกหุ้มเมล็ด (Seed coat)", "ยอดแรกเกิด (Plumule)"], ans: "เอนโดสเปิร์ม (Endosperm)", exp: "ข้าวมีเอนโดสเปิร์มขนาดใหญ่สะสมแป้ง" },
+
+  // หมวดที่ 4 (26-40)
+  { id: 26, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "เนื้อเยื่อเจริญส่วนใดที่ทำให้พืชใบเลี้ยงคู่เกิดการเจริญเติบโตแบบทุติยภูมิ (Secondary growth) คือมีลำต้นขยายขนาดใหญ่ขึ้นด้านข้าง", opts: ["เนื้อเยื่อเจริญส่วนปลาย (Apical meristem)", "เนื้อเยื่อเจริญเหนือข้อ (Intercalary meristem)", "เนื้อเยื่อเจริญด้านข้าง (Lateral meristem)", "เนื้อเยื่อเจริญที่ปลายราก"], ans: "เนื้อเยื่อเจริญด้านข้าง (Lateral meristem)", exp: "Lateral meristem (เช่น vascular cambium, cork cambium) ทำให้ขยายด้านข้าง" },
+  { id: 27, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "การที่ต้นไผ่หรือต้นหญ้าสามารถยืดปล้องให้สูงขึ้นได้อย่างรวดเร็ว เกิดจากการทำงานของเนื้อเยื่อเจริญชนิดใด", opts: ["Apical meristem", "Intercalary meristem", "Vascular cambium", "Cork cambium"], ans: "Intercalary meristem", exp: "Intercalary meristem พบตรงโคนปล้องของพืชใบเลี้ยงเดี่ยว เช่น หญ้า ไผ่" },
+  { id: 28, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "การเจริญเติบโตแบบปฐมภูมิ (Primary growth) เกี่ยวข้องกับข้อใด", opts: ["การขยายขนาดเส้นผ่านศูนย์กลางของลำต้น", "การเพิ่มความยาวของลำต้นและราก", "การสร้างเปลือกไม้ (Cork) แทนที่ Epidermis", "การสร้างเนื้อไม้ (Secondary xylem)"], ans: "การเพิ่มความยาวของลำต้นและราก", exp: "Primary growth เกี่ยวข้องกับการยืดยาวของยอดและราก" },
+  { id: 29, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "ข้อใดกล่าวถึงคุณสมบัติของเนื้อเยื่อถาวร \"พาเรงคิมา\" (Parenchyma) ได้ถูกต้อง", opts: ["เซลล์ตาย ไม่มีนิวเคลียส ผนังเซลล์หนามาก", "เซลล์มีชีวิต มีนิวเคลียส ผนังเซลล์ปฐมภูมิบาง", "เซลล์มีชีวิต ผนังเซลล์หนาไม่สม่ำเสมอตามมุมเซลล์", "เซลล์ตาย ทำหน้าที่ลำเลียงน้ำและแร่ธาตุ"], ans: "เซลล์มีชีวิต มีนิวเคลียส ผนังเซลล์ปฐมภูมิบาง", exp: "Parenchyma เป็นเซลล์มีชีวิต ผนังบาง ทำหน้าที่ได้หลากหลาย", diagram: SVG_TISSUE_GUIDE },
+  { id: 30, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "เนื้อเยื่อถาวรชนิดใดที่มีผนังเซลล์หนาไม่สม่ำเสมอ (มักหนาตามมุมเซลล์) และเซลล์ยังคงมีชีวิตอยู่", opts: ["Parenchyma", "Collenchyma", "Sclerenchyma", "Xylem"], ans: "Collenchyma", exp: "Collenchyma มีชีวิตและหนาตามมุมช่วยค้ำจุนส่วนที่กำลังเจริญ", diagram: SVG_TISSUE_GUIDE },
+  { id: 31, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "เนื้อเยื่อสเคลอเรงคิมา (Sclerenchyma) มีความแข็งแรงมากเนื่องจากผนังเซลล์ทุติยภูมิมีการสะสมสารใด", opts: ["คิวทิน (Cutin)", "ซูเบอริน (Suberin)", "ลิกนิน (Lignin)", "เซลลูโลส (Cellulose) เพียงอย่างเดียว"], ans: "ลิกนิน (Lignin)", exp: "การสะสมลิกนินทำให้ผนังแข็งแรงมาก", diagram: SVG_TISSUE_GUIDE },
+  { id: 32, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "เนื้อเยื่อชนิดใดทำหน้าที่เป็น \"เซลล์คุม\" (Guard cell) เพื่อควบคุมการเปิด-ปิดของปากใบ", opts: ["Parenchyma ที่เปลี่ยนแปลงรูปร่าง", "Epidermis ที่เปลี่ยนแปลงรูปร่าง", "Collenchyma ที่ก้านใบ", "Phloem ที่เส้นใบ"], ans: "Epidermis ที่เปลี่ยนแปลงรูปร่าง", exp: "Guard cell เป็นเซลล์ผิว (Epidermis) ที่เปลี่ยนแปลงรูปร่าง" },
+  { id: 33, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "องค์ประกอบใดของ \"ไซเลม\" (Xylem) ที่เมื่อเจริญเต็มที่จะเป็นเซลล์ตาย ไม่มีโพรโทพลาสต์ และทำหน้าที่ลำเลียงน้ำและแร่ธาตุ", opts: ["Sieve tube member และ Companion cell", "Tracheid และ Vessel member", "Parenchyma และ Collenchyma", "Sclereid และ Fiber"], ans: "Tracheid และ Vessel member", exp: "Tracheid และ Vessel member เป็นท่อลำเลียงน้ำที่ตายแล้วเมื่อเจริญเต็มที่" },
+  { id: 34, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "ข้อใดกล่าวถูกต้องเกี่ยวกับ \"ซีฟทิวบ์เมมเบอร์\" (Sieve tube member) ในโฟลเอ็ม (Phloem)", opts: ["เป็นเซลล์ตายที่ไม่มีนิวเคลียสและไม่มีไซโทพลาสซึม", "เป็นเซลล์มีชีวิตที่ไม่มีนิวเคลียสเมื่อเจริญเต็มที่ ต้องอาศัย Companion cell ช่วยควบคุมการทำงาน", "มีผนังเซลล์หนาสะสมสารลิกนิน", "ทำหน้าที่ลำเลียงน้ำจากรากสู่ใบเท่านั้น"], ans: "เป็นเซลล์มีชีวิตที่ไม่มีนิวเคลียสเมื่อเจริญเต็มที่ ต้องอาศัย Companion cell ช่วยควบคุมการทำงาน", exp: "Sieve tube member ยังมีชีวิตแต่ไม่มีนิวเคลียสเมื่อโตเต็มที่" },
+  { id: 35, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "เราสามารถพบเซลล์ \"สเกลอรีด\" (Sclereid หรือ Stone cell) ได้มากในเนื้อเยื่อส่วนใดของพืช", opts: ["ใบเลี้ยงของถั่ว", "เนื้อสาลี่ และ กะลามะพร้าว", "ก้านใบผักบุ้ง", "เยื่อหอม"], ans: "เนื้อสาลี่ และ กะลามะพร้าว", exp: "Sclereid ทำให้เนื้อสาลี่สากและกะลามะพร้าวแข็ง" },
+  { id: 36, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "ก้านใบของต้นเซเลอรี (ขึ้นฉ่าย) หรือก้านใบผักบุ้งที่มีความเหนียวและยืดหยุ่นได้ดี มีเนื้อเยื่อใดอยู่เป็นจำนวนมากเพื่อช่วยค้ำจุน", opts: ["Epidermis", "Parenchyma", "Collenchyma", "Xylem"], ans: "Collenchyma", exp: "Collenchyma ช่วยค้ำจุนโครงสร้างที่ยังยืดหยุ่นได้" },
+  { id: 37, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "หากนำพืชไปแช่ในน้ำสีแดง (เช่น สีแดงอีโอซิน) สักพัก แล้วนำลำต้นมาตัดตามขวางส่องด้วยกล้องจุลทรรศน์ จะพบว่าเนื้อเยื่อใดติดสีแดงชัดเจนที่สุด", opts: ["Phloem", "Xylem", "Epidermis", "Cortex"], ans: "Xylem", exp: "น้ำสีจะเคลื่อนที่ขึ้นตามท่อลำเลียงน้ำ (Xylem)" },
+  { id: 38, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "ข้อใดจับคู่ระหว่าง \"เนื้อเยื่อถาวร\" กับ \"หน้าที่หลัก\" ได้ไม่ถูกต้อง", opts: ["Epidermis — ป้องกันอันตรายและลดการสูญเสียน้ำ", "Parenchyma — สังเคราะห์ด้วยแสงและสะสมอาหาร", "Collenchyma — ลำเลียงอาหารและน้ำตาล", "Sclerenchyma — เพิ่มความแข็งแรงและค้ำจุนโครงสร้าง"], ans: "Collenchyma — ลำเลียงอาหารและน้ำตาล", exp: "การลำเลียงอาหารเป็นหน้าที่ของ Phloem ไม่ใช่ Collenchyma" },
+  { id: 39, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "คิวทิน (Cutin) ที่เคลือบอยู่บนผิวด้านนอกสุดของใบพืช ถูกสร้างมาจากเนื้อเยื่อใด", opts: ["Mesophyll", "Epidermis", "Endodermis", "Pericycle"], ans: "Epidermis", exp: "เซลล์ Epidermis สร้างคิวทินเคลือบเป็นชั้นคิวติเคิล" },
+  { id: 40, cat: "หมวดที่ 4: เนื้อเยื่อพืช", q: "เนื้อเยื่อพืชในข้อใดที่ \"ไม่มีชีวิต\" ทั้งหมดเมื่อเจริญเติบโตเต็มที่", opts: ["Collenchyma, Parenchyma", "Phloem, Epidermis", "Sclerenchyma, Vessel member", "Companion cell, Tracheid"], ans: "Sclerenchyma, Vessel member", exp: "ทั้ง Sclerenchyma และ Vessel member เป็นเซลล์ตายเมื่อเจริญเต็มที่" }
+];
+
+const ESSAY_BANK = [
+  { id: 1, part: "ส่วนที่ 1: รูปแบบการถ่ายละอองเรณู", q: "1. หากเกิดการถ่ายละอองเรณูแบบ A (Self-pollination ภายในดอกเดียวกัน) ต่อเนื่องกันเป็นเวลานานหลายรุ่น จะส่งผลดีและผลเสียต่อพืชอย่างไรในด้านความหลากหลายทางพันธุกรรม?", key: "ผลดี: รักษาลักษณะเด่น/พันธุ์เดิมไว้ได้และมีโอกาสปฏิสนธิสูง | ผลเสีย: ความหลากหลายทางพันธุกรรมต่ำ อ่อนแอต่อโรคและปรับตัวได้ยาก" },
+  { id: 2, part: "ส่วนที่ 1: รูปแบบการถ่ายละอองเรณู", q: "2. ในสถานการณ์ที่สภาพแวดล้อมเกิดการเปลี่ยนแปลงอย่างรุนแรงหรือมีโรคระบาด การถ่ายละอองเรณูแบบใด (A, B หรือ C) จะช่วยให้พืชมีโอกาสรอดชีวิตและปรับตัวได้ดีที่สุด เพราะเหตุใด?", key: "แบบ C (ข้ามต้น) เพราะเกิดการแลกเปลี่ยนสารพันธุกรรมระหว่างต่างต้น ทำให้มีความหลากหลายสูงและมีโอกาสต้านทานโรค/ปรับตัวได้ดีกว่า" },
+  { id: 3, part: "ส่วนที่ 2: การพิจารณาชนิดของผล", q: "3. ดอกไม้ชนิดหนึ่งเป็นดอกเดี่ยวที่มีรังไข่เพียง 1 อัน เมื่อได้รับการปฏิสนธิแล้วจะพัฒนาเป็นผลชนิดใด (เดี่ยว/กลุ่ม/รวม)? พร้อมยกตัวอย่างผลไม้ 2 ชนิด", key: "ผลเดี่ยว (Simple fruit) เช่น มะม่วง, มะเขือเทศ, มะละกอ, แตงโม" },
+  { id: 4, part: "ส่วนที่ 2: การพิจารณาชนิดของผล", q: "4. ดอกไม้ชนิดหนึ่งเป็นดอกช่อที่มีดอกย่อยจำนวนมากเบียดอัดกันแน่น และเมื่อปฏิสนธิแล้วรังไข่ของแต่ละดอกเชื่อมรวมกันเป็นผลใหญ่ผลเดียว จัดเป็นผลชนิดใด (เดี่ยว/กลุ่ม/รวม)? พร้อมยกตัวอย่างผลไม้ 2 ชนิด", key: "ผลรวม (Multiple fruit) เช่น สับปะรด, ขนุน, ยอ, สาเก" },
+  { id: 5, part: "ส่วนที่ 3: จับคู่ภาพเนื้อเยื่อถาวรตามแล็บ", q: "5. ภาพเซลล์เรียงตัวเป็นแถวเดียวด้านนอกสุด รูปร่างแบน มีช่องว่างระหว่างเซลล์น้อยมาก และพบเซลล์คุมรูปร่างคล้ายเมล็ดถั่วแทรกอยู่", key: "Epidermis | แหล่งที่พบ: ผิวใบด้านล่างของใบพืช / เยื่อหอม", diagram: SVG_TISSUE_GUIDE },
+  { id: 6, part: "ส่วนที่ 3: จับคู่ภาพเนื้อเยื่อถาวรตามแล็บ", q: "6. ภาพเซลล์รูปร่างกลมหรือหลายเหลี่ยม ผนังเซลล์บางมาก มีช่องว่างระหว่างเซลล์ชัดเจน ภายในอาจเห็นเม็ดแป้งหรือคลอโรพลาสต์", key: "Parenchyma | แหล่งที่พบ: คอร์เทกซ์ของลำต้น / เนื้อฟักทอง / เนื้อกล้วย" },
+  { id: 7, part: "ส่วนที่ 3: จับคู่ภาพเนื้อเยื่อถาวรตามแล็บ", q: "7. ภาพเซลล์ที่มีผนังเซลล์หนาขึ้นเฉพาะบริเวณมุมเซลล์ ทำให้ช่องภายในเซลล์ดูค่อนข้างกลม มักพบอยู่ใต้ชั้นผิว", key: "Collenchyma | แหล่งที่พบ: ก้านใบขึ้นฉ่าย / ก้านใบผักบุ้ง" },
+  { id: 8, part: "ส่วนที่ 3: จับคู่ภาพเนื้อเยื่อถาวรตามแล็บ", q: "8. ภาพเซลล์รูปร่างเป็นดาว หรือเป็นก้อนกลมตันที่มีผนังเซลล์หนามากจนช่องว่างภายในเซลล์เหลือนิดเดียว และติดสีแดงเมื่อย้อมด้วยซาฟรานิน", key: "Sclerenchyma (Sclereid) | แหล่งที่พบ: เนื้อสาลี่ / ฝรั่ง / กะลามะพร้าว" },
+  { id: 9, part: "ส่วนที่ 3: จับคู่ภาพเนื้อเยื่อถาวรตามแล็บ", q: "9. ภาพเซลล์ที่มีท่อกลวงขนาดใหญ่ ผนังหนาลายวงแหวนหรือลายเกลียว ติดสีแดงเข้มจากการย้อมสี", key: "Xylem | แหล่งที่พบ: มัดท่อลำเลียงในลำต้นพืช" },
+  { id: 10, part: "ส่วนที่ 3: จับคู่ภาพเนื้อเยื่อถาวรตามแล็บ", q: "10. ภาพกลุ่มเซลล์ที่อยู่ถัดออกมาจากท่อลำเลียงน้ำ พบลักษณะแผ่นที่มีรูพรุนคล้ายตะแกรง (Sieve plate) และมีเซลล์ขนาดเล็กติดอยู่ด้านข้าง", key: "Phloem | แหล่งที่พบ: มัดท่อลำเลียงในลำต้นพืช (เช่น ฟักทอง)" }
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let state = loadState();
+
+function defaultState() {
+  return {
+    mcqOrder: shuffle(MCQ_BANK.map(q => q.id)).map(id => {
+      const q = MCQ_BANK.find(item => item.id === id);
+      return { id, opts: shuffle(q.opts), chosen: null };
+    }),
+    mcqIndex: 0,
+    essayAnswers: {}, // id -> text
+    essayRevealed: {}, // id -> bool
+    essayGrades: {} // id -> 1 | 0 | null
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    if (!parsed.mcqOrder || parsed.mcqOrder.length !== 40) return defaultState();
+    return parsed;
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function reshuffleAll() {
+  state = defaultState();
+  saveState();
+  renderAll();
+  switchTab("mcq");
+}
+
+function clearProgress() {
+  localStorage.removeItem(STORAGE_KEY);
+  state = defaultState();
+  renderAll();
+}
+
+function switchTab(tab) {
+  ["mcq", "essay", "summary"].forEach(t => {
+    document.getElementById("sec-" + t).classList.toggle("hidden", t !== tab);
+    document.getElementById("tab-" + t).classList.toggle("active", t === tab);
+  });
+  if (tab === "summary") renderSummary();
+}
+
+function renderStats() {
+  const mcqScore = state.mcqOrder.reduce((sum, item) => {
+    const q = MCQ_BANK.find(x => x.id === item.id);
+    return sum + (item.chosen === q.ans ? 1 : 0);
+  }, 0);
+  const essayScore = Object.values(state.essayGrades).reduce((sum, v) => sum + (v === 1 ? 1 : 0), 0);
+  document.getElementById("stat-mcq").textContent = `${mcqScore} / 40`;
+  document.getElementById("stat-essay").textContent = `${essayScore} / 10`;
+  document.getElementById("stat-total").textContent = `${mcqScore + essayScore} / 50`;
+}
+
+function renderMcq() {
+  const item = state.mcqOrder[state.mcqIndex];
+  const q = MCQ_BANK.find(x => x.id === item.id);
+  document.getElementById("mcq-badge").textContent = `${q.cat} • ข้อที่ ${state.mcqIndex + 1} / 40`;
+  document.getElementById("mcq-question").textContent = `${state.mcqIndex + 1}. ${q.q}`;
+
+  const diag = document.getElementById("mcq-diagram");
+  if (q.diagram) {
+    diag.innerHTML = q.diagram;
+    diag.classList.remove("hidden");
+  } else {
+    diag.innerHTML = "";
+    diag.classList.add("hidden");
+  }
+
+  const optsEl = document.getElementById("mcq-options");
+  optsEl.innerHTML = "";
+  const letters = ["ก.", "ข.", "ค.", "ง."];
+  const answered = item.chosen !== null;
+
+  item.opts.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = `${letters[idx]} ${opt}`;
+    btn.disabled = answered;
+    if (answered) {
+      if (opt === q.ans) btn.classList.add("correct");
+      if (opt === item.chosen && opt !== q.ans) btn.classList.add("wrong");
+    }
+    btn.onclick = () => {
+      item.chosen = opt;
+      saveState();
+      renderMcq();
+      renderStats();
+    };
+    optsEl.appendChild(btn);
+  });
+
+  const fb = document.getElementById("mcq-feedback");
+  if (answered) {
+    const ok = item.chosen === q.ans;
+    fb.className = `feedback ${ok ? "ok" : "bad"}`;
+    fb.style.display = "block";
+    fb.innerHTML = `<b>${ok ? "ถูกต้อง!" : "ยังไม่ถูก"}</b> เฉลย: ${q.ans}<br>${q.exp}`;
+  } else {
+    fb.style.display = "none";
+  }
+}
+
+function prevMcq() {
+  if (state.mcqIndex > 0) {
+    state.mcqIndex--;
+    saveState();
+    renderMcq();
+  }
+}
+function nextMcq() {
+  if (state.mcqIndex < state.mcqOrder.length - 1) {
+    state.mcqIndex++;
+    saveState();
+    renderMcq();
+  }
+}
+
+function renderEssay() {
+  const wrap = document.getElementById("essay-list");
+  wrap.innerHTML = "";
+  ESSAY_BANK.forEach(item => {
+    const box = document.createElement("div");
+    box.className = "essay-item";
+    const ansText = state.essayAnswers[item.id] || "";
+    const revealed = !!state.essayRevealed[item.id];
+    const grade = state.essayGrades[item.id];
+
+    box.innerHTML = `
+      <div class="badge">${item.part}</div>
+      <div class="q-title">${item.q}</div>
+      ${item.diagram ? `<div class="diagram-box">${item.diagram}</div>` : ""}
+      <textarea rows="2" placeholder="พิมพ์คำตอบของตัวเองที่นี่..." oninput="setEssayText(${item.id}, this.value)">${escapeHtml(ansText)}</textarea>
+      <div class="self-grade">
+        <button class="btn btn-secondary" onclick="toggleReveal(${item.id})">${revealed ? "ซ่อนแนวคำตอบ" : "ตรวจแนวคำตอบ"}</button>
+        <button class="btn btn-success" onclick="setGrade(${item.id}, 1)">ได้ 1 คะแนน</button>
+        <button class="btn btn-danger" onclick="setGrade(${item.id}, 0)">ไม่ได้คะแนน (0)</button>
+        <span style="font-size:.9rem; color:var(--muted);">สถานะ: <b>${grade === 1 ? "ได้ 1" : grade === 0 ? "0" : "ยังไม่ให้คะแนน"}</b></span>
+      </div>
+      <div class="feedback ${revealed ? "ok" : ""}" style="display:${revealed ? "block" : "none"};">
+        <b>แนวคำตอบ:</b> ${escapeHtml(item.key)}
+      </div>
+    `;
+    wrap.appendChild(box);
+  });
+}
+
+function setEssayText(id, val) {
+  state.essayAnswers[id] = val;
+  saveState();
+}
+function toggleReveal(id) {
+  state.essayRevealed[id] = !state.essayRevealed[id];
+  saveState();
+  renderEssay();
+}
+function setGrade(id, val) {
+  state.essayGrades[id] = val;
+  saveState();
+  renderEssay();
+  renderStats();
+}
+
+function renderSummary() {
+  const mcqScore = state.mcqOrder.reduce((sum, item) => {
+    const q = MCQ_BANK.find(x => x.id === item.id);
+    return sum + (item.chosen === q.ans ? 1 : 0);
+  }, 0);
+  const essayScore = Object.values(state.essayGrades).reduce((sum, v) => sum + (v === 1 ? 1 : 0), 0);
+  const total = mcqScore + essayScore;
+  document.getElementById("sum-total").textContent = `${total} / 50`;
+  document.getElementById("sum-detail").textContent = `ปรนัย ${mcqScore} / 40 คะแนน • อัตนัย ${essayScore} / 10 คะแนน`;
+  let msg = "ลองทบทวนจุดที่ยังไม่มั่นใจแล้วกดเริ่มใหม่เพื่อสุ่มข้อซ้ำได้ครับ";
+  if (total >= 42) msg = "ยอดเยี่ยมมาก แม่นทั้งโครงสร้างดอก การปฏิสนธิ และเนื้อเยื่อพืช";
+  else if (total >= 30) msg = "ทำได้ดีเลย เก็บรายละเอียดเฉพาะจุดที่ผิดเพิ่มอีกนิดจะแน่นมาก";
+  document.getElementById("sum-comment").textContent = msg;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function renderAll() {
+  renderStats();
+  renderMcq();
+  renderEssay();
+  renderSummary();
+}
+
+renderAll();
+</script>
+</body>
+</html>
